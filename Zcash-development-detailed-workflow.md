@@ -23,7 +23,7 @@ $ git remote set-url --push upstream DISABLED
 $ git fetch upstream
 $ git branch -u upstream/master master
 ```
-These commands should cause your `.git/config` should look like the following:
+These commands should cause your `.git/config` to look like the following:
 ```
 [core]
 	repositoryformatversion = 0
