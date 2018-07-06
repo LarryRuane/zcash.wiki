@@ -83,12 +83,8 @@ Add a second comment if more explanation is needed. If you click on `Commits`, y
 
 Add comments _before_ adding reviewers, otherwise they will get a separate email for each comment you add. Once you're happy with the documentation you've added to your PR, select reviewers along the right side. For a trivial change (like the example here), one reviewer is enough, but generally you should have at least two reviewers, at least one of whom should be experienced. It may be good to add one less experienced engineer as a learning experience for that person.
 
-In your PR, you will see a big tempting green `Merge pull request` button below text that says
+In your PR, you will see this tempting button:
 ![big green button](images/github-merge-button.png)
-```
-This branch has no conflicts with the base branch
-Merging can be performed automatically.
-```
 _Do **not** click on this button!_ We use a different process (`zkbot`, `Homu`) to merge code.
 
 ## Review time passes by...
