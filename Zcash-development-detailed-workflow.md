@@ -47,7 +47,7 @@ Most people use this single clone (sandbox) for all their work, even if working 
 
 ## Making a code change
 
-Now you want to work on a change. To make this description concrete, let's say you want to fix this issue: https://github.com/zcash/zcash/issues/2984. Go to your zcash repository on GitHub, click on _Branch: master_ and type in the name of your new branch, such as `2984-libsnark-debug-logging` (issue number and a concise form of the issue title, separated by dashes or underscores).
+Now you want to work on a change. To make this description concrete, let's say you want to fix this issue: https://github.com/zcash/zcash/issues/2984. Go to *your private* zcash repository on GitHub (https://github.com/YourName/zcash), click on _Branch: master_ and type in the name of your new branch, such as `2984-libsnark-debug-logging` (issue number and a concise form of the issue title, separated by dashes or underscores).
 
 Back at your shell window:
 ```
@@ -81,10 +81,17 @@ _Advanced technique:_ https://help.github.com/articles/closing-issues-using-keyw
 
 Add a second comment if more explanation is needed. If you click on `Commits`, you should see  the diff of that commit; it's advisable to verify it's what you expect. You can also click on the small plus signs that appear when you hover over the lines on either the left or right side, and add a comment specific to that part of the code. This is very helpful, as you don't have to tell the reviewers (in a general comment) that you're referring to a certain line in a certain file.
 
-Add comments _before_ adding reviewers, otherwise they will get a separate email for each comment you add. Once you're happy with the documentation you've added to your PR, select reviewers along the right side. For a trivial change (like the example here), one reviewer is enough, but generally you should have at least two reviewers, one of whom should be experienced. It may be good to add one inexperienced engineer as a learning experience for that person.
+Add comments _before_ adding reviewers, otherwise they will get a separate email for each comment you add. Once you're happy with the documentation you've added to your PR, select reviewers along the right side. For a trivial change (like the example here), one reviewer is enough, but generally you should have at least two reviewers, at least one of whom should be experienced. It may be good to add one less experienced engineer as a learning experience for that person.
+
+In your PR, you will see a big tempting green `Merge pull request` button below text that says
+```
+This branch has no conflicts with the base branch
+Merging can be performed automatically.
+```
+_Do **not** click on this button!_ We use a different process (`zkbot`, `Homu`) to merge code.
 
 ## Review time passes by...
-By the time you get review comments, the main code base may have advanced. To get your branch back in sync with `zcash/zcash` follow the steps explained earlier. If you make review changes and follow the normal procedure to push these changes, there will be a separate commit that would be nice to avoid so that the history is cleaner. To avoid this second commit:
+By the time you get review comments, the main code base may have advanced. To get your branch back in sync with `zcash/zcash` follow the steps explained earlier. If you make review changes and follow the normal procedure to push these changes, there will be a separate commit that would be nice to avoid so that the history is cleaner. To avoid this second commit (that's a tilde character after `HEAD` with no space):
 ```
 $ git reset HEAD~
 ```
@@ -101,4 +108,4 @@ Sometimes enough time has passed while the review was in progress that there wil
 
 This procedure can be repeated any number of times.
 
-Usually you don't need to be concerned about your change getting committed to `zcash/zcash: master`; one of the reviewers will make sure that happens (see the [main Zcash development article](https://github.com/zcash/zcash/wiki/Zcash-development)).
+Usually you don't need to be concerned about your change getting committed to `zcash/zcash: master`; one of the reviewers will make that happen (see the [main Zcash development article](https://github.com/zcash/zcash/wiki/Zcash-development)).
