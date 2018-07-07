@@ -75,7 +75,7 @@ $ git push
 ```
 Common practice is to make the commit message the same as the title of the issue, or something close to that (keep it concise, no more than about 75 characters). Your commit comment can be multi-line, but the first line should stand alone as a concise summary of the change.
 
-Now go to your GitHub page, and you should see that GitHub has magically noticed that you have a new commit, and there is a big green `Compare & pull request` button; click on it. Write a brief summary comment for your PR -- this first comment should be no more than a few lines because it ends up in the merge commit message. This comment should mention the issue number preceded by a hashtab (for example, `#2984`).
+Now go to your GitHub page, and you should see that GitHub has magically noticed that you have a new commit, and there is a big green `Compare & pull request` button; click on it. Write a brief summary comment for your PR -- this first comment should be no more than a few lines because it ends up in the merge commit message. This comment should mention the issue number preceded by a hash symbol (for example, `#2984`).
 
 _Advanced technique:_ https://help.github.com/articles/closing-issues-using-keywords/
 
