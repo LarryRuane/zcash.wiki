@@ -34,7 +34,7 @@ These commands should cause your `.git/config` to look like the following:
 	url = git@github.com:YourName/zcash.git
 	fetch = +refs/heads/*:refs/remotes/origin/*
 [branch "master"]
-	remote = origin
+	remote = upstream
 	merge = refs/heads/master
 [remote "upstream"]
 	url = git@github.com:zcash/zcash.git
@@ -55,17 +55,12 @@ $ git checkout 2984-libsnark-debug-logging
 ```
 Now make your code changes. For the purposes of this document, let's assume your changes are simple enough that they don't justify multiple commits (before the review); your changes simply exist as (unstaged) modified files. You can use `git stash` to save your changes in a lightweight way if you want to switch to a different branch to work on something else (`git checkout`).
 
-It may take days or weeks to make changes (or wait for reviews), so you may want to periodically synchronize with github. This will bring changes others have made to `zcash/zcash` into your repository (both your `master` branch and your issue-branch, both locally and on github):
+It may take days or weeks to make changes (or wait for reviews), so you may want to periodically synchronize with github. This will bring changes others have made to `zcash/zcash` into your repository:
 ```
-$ git stash # (if you have made any uncommitted changes)
-$ git checkout master
-$ git fetch upstream
-$ git merge upstream/master
-$ git push origin master
-$ git checkout 2984-libsnark-debug-logging
+$ git stash
 $ git rebase master
 $ git push -f
-$ git stash pop # (restore your uncommitted changes, if any)
+$ git stash pop
 ```
 When you're ready for your changes to be reviewed, follow the previous steps to synchronize with `zcash/zcash`, then commit your change all the way to GitHub:
 ```
@@ -108,3 +103,15 @@ Sometimes enough time has passed while the review was in progress that there wil
 This procedure can be repeated any number of times.
 
 Usually you don't need to be concerned about your change getting committed to `zcash/zcash: master`; one of the reviewers will make that happen (see the [main Zcash development article](https://github.com/zcash/zcash/wiki/Zcash-development)).
+
+## Reviewing pull requests (other people's changes)
+
+Suppose you want to review and test a PR for Alice, which she has in her branch `1234-fix-bug`. You can look at the diffs on github, but to build and test:
+
+```
+$ git remote add alice git@github.com:alice/zcash.git
+$ git remote set-url --push alice DISABLED
+$ git fetch alice
+$ git checkout alice/1234-fix-bug
+```
+(The `alice/` qualifier is only needed if you have fetched another repository that has a branch with the same name.)
