@@ -58,7 +58,8 @@ Now make your code changes. For the purposes of this document, let's assume your
 It may take days or weeks to make changes (or wait for reviews), so you may want to periodically synchronize with github. This will bring changes others have made to `zcash/zcash` into your repository:
 ```
 $ git stash
-$ git rebase master
+$ git fetch upstream
+$ git rebase upstream/master
 $ git push -f
 $ git stash pop
 ```
