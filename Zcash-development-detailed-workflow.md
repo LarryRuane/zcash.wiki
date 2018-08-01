@@ -21,7 +21,7 @@ $ git remote set-url origin git@github.com:YourName/zcash.git
 $ git remote add upstream git@github.com:zcash/zcash.git
 $ git remote set-url --push upstream DISABLED
 $ git fetch upstream
-$ git branch -u upstream/master master
+$ git branch -u upstream/master
 ```
 These commands should cause your `.git/config` to look like the following:
 ```
@@ -51,14 +51,15 @@ Now you want to work on a change. To make this description concrete, let's say y
 
 Back at your shell window:
 ```
+$ git fetch
 $ git checkout 2984-libsnark-debug-logging
+$ git branch -u upstream/master
 ```
 Now make your code changes. For the purposes of this document, let's assume your changes are simple enough that they don't justify multiple commits (before the review); your changes simply exist as (unstaged) modified files. You can use `git stash` to save your changes in a lightweight way if you want to switch to a different branch to work on something else (`git checkout`).
 
 It may take days or weeks to make changes (or wait for reviews), so you may want to periodically synchronize with github. This will bring changes others have made to `zcash/zcash` into your repository:
 ```
 $ git stash
-$ git fetch upstream
 $ git rebase upstream/master
 $ git push -f
 $ git stash pop
