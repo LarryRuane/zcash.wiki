@@ -61,7 +61,7 @@ It may take days or weeks to make changes (or wait for reviews), so you may want
 ```
 $ git stash
 $ git rebase upstream/master
-$ git push -f
+$ git push -f origin
 $ git stash pop
 ```
 When you're ready for your changes to be reviewed, follow the previous steps to synchronize with `zcash/zcash`, then commit your change all the way to GitHub:
