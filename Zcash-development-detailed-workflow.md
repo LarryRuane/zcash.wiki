@@ -47,11 +47,10 @@ Most people use this single clone (sandbox) for all their work, even if working 
 
 ## Making a code change
 
-Now you want to work on a change. To make this description concrete, let's say you want to fix this issue: https://github.com/zcash/zcash/issues/2984. Go to *your private* zcash repository on GitHub (https://github.com/YourName/zcash), click on _Branch: master_ and type in the name of your new branch, such as `2984-libsnark-debug-logging` (issue number and a concise form of the issue title, separated by dashes or underscores).
-
-Back at your shell window:
+Now you want to work on a change. To make this description concrete, let's say you want to fix this issue: https://github.com/zcash/zcash/issues/2984. Create a new branch:
 ```
-$ git fetch
+$ git checkout upstream/master
+$ git branch 2984-libsnark-debug-logging
 $ git checkout 2984-libsnark-debug-logging
 $ git branch -u upstream/master
 ```
@@ -68,7 +67,7 @@ When you're ready for your changes to be reviewed, follow the previous steps to 
 ```
 $ git add [files...] # default is all files, be careful not to add unintended files
 $ git commit -m 'Disable libsnark debug logging in Boost tests'
-$ git push
+$ git push origin
 ```
 Common practice is to make the commit message the same as the title of the issue, or something close to that (keep it concise, no more than about 75 characters). Your commit comment can be multi-line, but the first line should stand alone as a concise summary of the change.
 
@@ -94,7 +93,7 @@ $ git reset HEAD~
 Your change will be "popped" back out into modified files that no longer appear to be committed. Make your (further) changes. Then:
 ```
 $ git commit -m 'Disable libsnark debug logging in Boost tests'
-$ git push -f
+$ git push -f origin
 ```
 Most people use the same commit message, because it usually takes too many characters to describe what exactly this review comment change is (besides, that information is available in the PR). The `reset` and `push -f` (for "force") magic cause your previous commit (that others reviewed) to be _replaced_ by this new commit (which will also include the changes for the previous commit), so both sets of changes (pre- and post-review) will be included in the same commit.
 
