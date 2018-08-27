@@ -50,11 +50,10 @@ Most people use this single clone (sandbox) for all their work, even if working 
 Now you want to work on a change. To make this description concrete, let's say you want to fix this issue: https://github.com/zcash/zcash/issues/2984. Create a new branch:
 ```
 $ git checkout upstream/master
-$ git branch 2984-libsnark-debug-logging
-$ git checkout 2984-libsnark-debug-logging
+$ git checkout -b 2984-libsnark-debug-logging
 $ git branch -u upstream/master
 ```
-Now make your code changes. For the purposes of this document, let's assume your changes are simple enough that they don't justify multiple commits (before the review); your changes simply exist as (unstaged) modified files. You can use `git stash` to save your changes in a lightweight way if you want to switch to a different branch to work on something else (`git checkout`).
+(The first command may cause git to tell you that you are in a detached head state; that's okay.) Now make your code changes. For the purposes of this document, let's assume your changes are simple enough that they don't justify multiple commits (before the review); your changes simply exist as (unstaged) modified files. You can use `git stash` to save your changes in a lightweight way if you want to switch to a different branch to work on something else (`git checkout`).
 
 It may take days or weeks to make changes (or wait for reviews), so you may want to periodically synchronize with github. This will bring changes others have made to `zcash/zcash` into your repository:
 ```
