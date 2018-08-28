@@ -49,7 +49,8 @@ Most people use this single clone (sandbox) for all their work, even if working 
 
 Now you want to work on a change. To make this description concrete, let's say you want to fix this issue: https://github.com/zcash/zcash/issues/2984. Create a new branch:
 ```
-$ git checkout upstream/master
+$ git checkout master
+$ git pull
 $ git checkout -b 2984-libsnark-debug-logging
 $ git branch -u upstream/master
 ```
