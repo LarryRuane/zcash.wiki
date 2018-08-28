@@ -17,6 +17,8 @@ Clone your repository to create a copy on your local machine and set some things
 ```
 $ git clone git@github.com:YourName/zcash.git
 $ cd zcash
+$ git config user.email youremail@z.cash
+$ git config user.name 'Your Name'
 $ git remote set-url origin git@github.com:YourName/zcash.git
 $ git remote add upstream git@github.com:zcash/zcash.git
 $ git remote set-url --push upstream DISABLED
