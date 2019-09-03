@@ -54,7 +54,6 @@ Now you want to work on a change. To make this description concrete, let's say y
 $ git checkout master
 $ git pull
 $ git checkout -b 2984-libsnark-debug-logging
-$ git branch -u upstream/master
 ```
 (The first command may cause git to tell you that you are in a detached head state; that's okay.) Now make your code changes. For the purposes of this document, let's assume your changes are simple enough that they don't justify multiple commits (before the review); your changes simply exist as (unstaged) modified files. You can use `git stash` to save your changes in a lightweight way if you want to switch to a different branch to work on something else (`git checkout`).
 
